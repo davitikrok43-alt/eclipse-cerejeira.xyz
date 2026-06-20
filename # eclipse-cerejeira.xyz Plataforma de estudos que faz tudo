@@ -1,2 +1,448 @@
 # eclipse-cerejeira.xyz
 Plataforma de estudos que faz tudo
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eclipse Cerejeira | Sala do Futuro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS CSS INTEGRADOS --- */
+        :root {
+            --bg-principal: #0d0e12;
+            --bg-card: #161822;
+            --bg-nav: #12131a;
+            --texto-claro: #f0f2f5;
+            --texto-mutado: #969cb0;
+            --cor-cerejeira: #ff79c6;
+            --cor-cerejeira-hover: #ff92df;
+            --borda: #222533;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Barra de Navegação */
+        header {
+            background-color: var(--bg-nav);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            border-bottom: 2px solid var(--cor-cerejeira);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--cor-cerejeira);
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            filter: drop-shadow(0 0 8px var(--cor-cerejeira));
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.2s;
+            color: var(--texto-mutado);
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--cor-cerejeira);
+        }
+
+        /* Secção Hero / Apresentação */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #25162b 0%, var(--bg-principal) 70%);
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--texto-mutado);
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+        }
+
+        /* Barra de Pesquisa Dinâmica */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--texto-mutado);
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px 15px 55px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: var(--cor-cerejeira);
+            box-shadow: 0 0 15px rgba(255, 121, 198, 0.2);
+        }
+
+        /* Grid de Conteúdo */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-left: 5px solid var(--cor-cerejeira);
+            padding-left: 15px;
+            font-weight: 700;
+        }
+
+        /* Cartões (Cards) das Plataformas */
+        .grid-plataformas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            border: 1px solid var(--borda);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #383d52;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 121, 198, 0.05);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        /* Cores exclusivas para identidade visual */
+        .cmsp { background: linear-gradient(135deg, #0056b3, #0088ff); }
+        .khan { background: linear-gradient(135deg, #14bf96, #0b8063); }
+        .alura { background: linear-gradient(135deg, #167bf7, #004bb3); }
+        .english { background: linear-gradient(135deg, #ff4747, #b31c1c); }
+        .redacao { background: linear-gradient(135deg, #f1c40f, #d4ac0d); color: #121214; }
+        .matific { background: linear-gradient(135deg, #9b59b6, #732d91); }
+
+        .card h3 {
+            font-size: 1.35rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--texto-mutado);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-acessar {
+            background-color: #1f2230;
+            color: var(--cor-cerejeira);
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 1px solid var(--cor-cerejeira);
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .btn-acessar:hover {
+            background-color: var(--cor-cerejeira);
+            color: var(--bg-principal);
+            box-shadow: 0 0 15px rgba(255, 121, 198, 0.3);
+        }
+
+        /* Área de Ferramentas / Bloco de Notas */
+        .notes-section {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--borda);
+            padding: 35px;
+            margin-top: 60px;
+        }
+
+        .notes-section h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .notes-section h3 i {
+            color: var(--cor-cerejeira);
+        }
+
+        .notes-area {
+            width: 100%;
+            height: 150px;
+            background-color: var(--bg-principal);
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .notes-area:focus {
+            border-color: var(--cor-cerejeira);
+        }
+
+        .btn-save-notes {
+            background-color: var(--cor-cerejeira);
+            color: var(--bg-principal);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-save-notes:hover {
+            background-color: var(--cor-cerejeira-hover);
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--texto-mutado);
+            font-size: 0.95rem;
+            margin-top: 80px;
+            border-top: 1px solid var(--borda);
+            background-color: var(--bg-nav);
+        }
+
+        /* Responsividade para Dispositivos Móveis */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            nav ul { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-moon"></i> <span>Eclipse Cerejeira</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#plataformas" class="active">Sala do Futuro</a></li>
+                <li><a href="#ferramentas">Ferramentas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>eclipse-cerejeira.xyz</h1>
+        <p>A tua plataforma multifunções de estudos. Acede rapidamente a todas as ferramentas oficiais integradas na Sala do Futuro.</p>
+        
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchApp" class="search-bar" placeholder="Procurar plataforma (ex: Alura, CMSP, Matific)..." onkeyup="filterPlatforms()">
+        </div>
+    </section>
+
+    <main id="plataformas" class="container">
+        <div class="section-header">
+            <h2>Plataformas Sala do Futuro</h2>
+        </div>
+        
+        <div class="grid-plataformas" id="platformGrid">
+
+            <div class="card" data-name="cmsp centro de midias sao paulo aulas tarefas">
+                <div class="card-top">
+                    <div class="card-icon cmsp"><i class="fa-solid fa-display"></i></div>
+                    <h3>CMSP</h3>
+                </div>
+                <p>Centro de Mídias de SP. Assiste às transmissões, consulta as aulas gravadas e realiza todas as tarefas obrigatórias diárias.</p>
+                <a href="https://cmspweb.ip.tv/" target="_blank" class="btn-acessar">Aceder ao CMSP</a>
+            </div>
+
+            <div class="card" data-name="alura start programacao tecnologia jogos codigo">
+                <div class="card-top">
+                    <div class="card-icon alura"><i class="fa-solid fa-code"></i></div>
+                    <h3>Alura Start</h3>
+                </div>
+                <p>Aprende programação de computadores, lógica de sistemas, criação de jogos e desenvolve o teu pensamento computacional.</p>
+                <a href="https://start.alura.com.br/" target="_blank" class="btn-acessar">Aceder à Alura</a>
+            </div>
+
+            <div class="card" data-name="khan academy matematica ciencias exercicios">
+                <div class="card-top">
+                    <div class="card-icon khan"><i class="fa-solid fa-calculator"></i></div>
+                    <h3>Khan Academy</h3>
+                </div>
+                <p>Pratica matemática, física e ciências com percursos personalizados, vídeos explicativos e exercícios com pontuações.</p>
+                <a href="https://pt.khanacademy.org/" target="_blank" class="btn-acessar">Aceder à Khan Academy</a>
+            </div>
+
+            <div class="card" data-name="open english ingles linguas idioma">
+                <div class="card-top">
+                    <div class="card-icon english"><i class="fa-solid fa-language"></i></div>
+                    <h3>Open English</h3>
+                </div>
+                <p>Melhora o teu nível de inglês através da plataforma interactiva com lições dinâmicas de conversação e vocabulário.</p>
+                <a href="https://www.openenglish.com.br/" target="_blank" class="btn-acessar">Aceder à Open English</a>
+            </div>
+
+            <div class="card" data-name="redacao paulista escrita portugues texto">
+                <div class="card-top">
+                    <div class="card-icon redacao"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3>Redação Paulista</h3>
+                </div>
+                <p>Escreve os teus textos diretamente no portal e recebe feedbacks rápidos através do corretor inteligente e pedagógico.</p>
+                <a href="https://redacaopaulista.educacao.sp.gov.br/" target="_blank" class="btn-acessar">Aceder à Redação</a>
+            </div>
+
+            <div class="card" data-name="matific jogos matematica diversao">
+                <div class="card-top">
+                    <div class="card-icon matific"><i class="fa-solid fa-gamepad"></i></div>
+                    <h3>Matific</h3>
+                </div>
+                <p>Entende a matemática de uma forma muito mais divertida com minijogos criados especialmente para o raciocínio lógico.</p>
+                <a href="https://www.matific.com/bra/pt-br/login-page/" target="_blank" class="btn-acessar">Aceder à Matific</a>
+            </div>
+
+        </div>
+
+        <div id="ferramentas" class="notes-section">
+            <h3><i class="fa-solid fa-note-sticky"></i> Bloco de Notas Integrado</h3>
+            <p style="color: var(--texto-mutado); margin-bottom: 15px; font-size: 0.95rem;">Guarda aqui lembretes, tarefas pendentes ou blocos de código importantes. Tudo fica armazenado de forma segura no teu navegador.</p>
+            <textarea id="studentNotes" class="notes-area" placeholder="Digita aqui as tuas notas ou códigos..."></textarea>
+            <button class="btn-save-notes" onclick="saveNotes()">Guardar Notas</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 eclipse-cerejeira.xyz — Hub Completo de Estudos para a Sala do Futuro.</p>
+    </footer>
+
+    <script>
+        // Função de Pesquisa em Tempo Real
+        function filterPlatforms() {
+            const input = document.getElementById('searchApp').value.toLowerCase();
+            const cards = document.getElementsByClassName('card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let nameAttr = cards[i].getAttribute('data-name');
+                if (nameAttr.includes(input)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        // Função para Salvar Anotações Localmente
+        function saveNotes() {
+            const notes = document.getElementById('studentNotes').value;
+            localStorage.setItem('eclipse_notes', notes);
+            alert('Anotações guardadas no navegador com sucesso!');
+        }
+
+        // Recuperar as anotações guardadas ao recarregar o site
+        window.onload = function() {
+            const savedNotes = localStorage.getItem('eclipse_notes');
+            if (savedNotes) {
+                document.getElementById('studentNotes').value = savedNotes;
+            }
+        }
+    </script>
+</body>
+</html>
